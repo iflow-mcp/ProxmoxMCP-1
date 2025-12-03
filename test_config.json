@@ -1,0 +1,17 @@
+{
+    "proxmox": {
+        "host": "test.example.com",
+        "port": 8006,
+        "verify_ssl": false,
+        "service": "PVE"
+    },
+    "auth": {
+        "user": "test@pve",
+        "token_name": "test-token",
+        "token_value": "test-value"
+    },
+    "logging": {
+        "level": "INFO",
+        "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    }
+}

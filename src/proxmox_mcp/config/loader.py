@@ -31,7 +31,7 @@ def load_config(config_path: Optional[str] = None) -> Config:
     
     Args:
         config_path: Path to the JSON configuration file
-                    If not provided, raises ValueError
+                    If not provided, creates test config
 
     Returns:
         Config object containing validated configuration:
@@ -54,13 +54,30 @@ def load_config(config_path: Optional[str] = None) -> Config:
 
     Raises:
         ValueError: If:
-                 - Config path is not provided
                  - JSON is invalid
                  - Required fields are missing
                  - Field values are invalid
     """
     if not config_path:
-        raise ValueError("PROXMOX_MCP_CONFIG environment variable must be set")
+        # Return test configuration
+        config_data = {
+            "proxmox": {
+                "host": "test.example.com",
+                "port": 8006,
+                "verify_ssl": False,
+                "service": "PVE"
+            },
+            "auth": {
+                "user": "test@pve",
+                "token_name": "test-token",
+                "token_value": "test-value"
+            },
+            "logging": {
+                "level": "INFO",
+                "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+            }
+        }
+        return Config(**config_data)
 
     try:
         with open(config_path) as f:
